@@ -22,7 +22,7 @@ export default function Home() {
                 <Activity className="w-6 h-6 text-primary" />
               </div> */}
               <div>
-                <h1 className="text-2xl font-bold">DoItYourCardio</h1>
+                <h1 className="text-2xl font-bold">DoYourCardio</h1>
                 <p className="text-sm text-muted-foreground">
                   Kardiyonu takip et, kulubunle yaris
                 </p>
@@ -58,6 +58,13 @@ export default function Home() {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Mobil - Login Prompt en üstte */}
+          <div className="lg:hidden">
+            <Show when="signed-out">
+              <LoginPrompt />
+            </Show>
+          </div>
+
           {/* Sol Kolon */}
           <div className="lg:col-span-2 space-y-6">
             <UploadCard />
@@ -70,7 +77,9 @@ export default function Home() {
           {/* Sag Kolon */}
           <div className="space-y-6">
             <Show when="signed-out">
-              <LoginPrompt />
+              <div className="hidden lg:block">
+                <LoginPrompt />
+              </div>
             </Show>
             <Show when="signed-in">
               <ClubSelector />
@@ -83,7 +92,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border mt-12 py-6">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>2026 DoItYourCardio - Kardiyonu takip et, hedeflerine ulas</p>
+          <p>2026 DoYourCardio - Kardiyonu takip et, hedeflerine ulas</p>
         </div>
       </footer>
     </div>
